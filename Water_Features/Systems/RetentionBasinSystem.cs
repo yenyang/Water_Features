@@ -105,6 +105,8 @@ namespace Water_Features.Systems
             };
             JobHandle jobHandle = JobChunkExtensions.Schedule(retentionBasinJob, m_RetentionBasinQuery, JobHandle.CombineDependencies(waterSurfaceDataJob, Dependency));
             m_EndFrameBarrier.AddJobHandleForProducer(jobHandle);
+            m_TerrainSystem.AddCPUHeightReader(jobHandle);
+            m_WaterSystem.AddSurfaceReader(jobHandle);
             Dependency = jobHandle;
         }
 
